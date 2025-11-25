@@ -42,26 +42,26 @@ export default function Navbar() {
           {/* Center Navigation - Desktop */}
           <div className="hidden md:flex items-center space-x-8">
             <a
-              href="#"
-              className="text-gray-900 font-medium hover:text-blue-600 transition-colors"
+              onClick={() => navigate("/")}
+              className="text-gray-900 font-medium hover:text-blue-600 transition-colors cursor-pointer"
             >
               Home
             </a>
             <a
-              href="#"
-              className="text-gray-600 font-medium hover:text-blue-600 transition-colors"
+              onClick={() => navigate("/allProducts")}
+              className="text-gray-600 font-medium hover:text-blue-600 transition-colors cursor-pointer"
             >
               Shop
             </a>
             <a
               href="#"
-              className="text-gray-600 font-medium hover:text-blue-600 transition-colors"
+              className="text-gray-600 font-medium hover:text-blue-600 transition-colors cursor-pointer"
             >
               New Arrivals
             </a>
             <a
-              href="#"
-              className="text-gray-600 font-medium hover:text-blue-600 transition-colors"
+              onClick={() => navigate("/collections")}
+              className="text-gray-600 font-medium hover:text-blue-600 transition-colors cursor-pointer"
             >
               Collections
             </a>

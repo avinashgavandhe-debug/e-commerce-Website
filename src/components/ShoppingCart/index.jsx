@@ -100,18 +100,23 @@ export default function ShoppingCartComponent() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 flex items-center justify-center p-4">
+        <>
+        <Navbar/>
+      <div className=" bg-linear-to-br from-slate-50 via-white to-slate-50 flex items-center justify-center p-4">
         <div className="text-center">
-          <div className="bg-gradient-to-br from-violet-100 to-purple-100 w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="bg-linear-to-br from-violet-100 to-purple-100 w-32 h-32 rounded-full flex items-center justify-center mx-auto mb-6">
             <ShoppingCart className="h-16 w-16 text-violet-600" />
           </div>
           <h2 className="text-3xl font-black text-slate-900 mb-4">Your Cart is Empty</h2>
           <p className="text-gray-600 mb-8">Add some products to get started!</p>
-          <button onClick={() => navigate("/")} className="bg-gradient-to-r from-violet-600 to-purple-600 text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-all shadow-lg">
+          <button onClick={() => navigate("/")} className="bg-linear-to-r from-violet-600 to-purple-600 text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-all shadow-lg">
             Continue Shopping
           </button>
         </div>
       </div>
+      <Footer/>
+      </>
+
     );
   }
 

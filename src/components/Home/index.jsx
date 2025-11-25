@@ -72,9 +72,9 @@ export default function Home() {
     addToCart(product,1);
   }
   return (
-    <div className="bg-gradient-to-br from-slate-50 via-white to-slate-50">
+    <div className="bg-linear-to-br from-slate-50 via-white to-slate-50">
       {/* Animated Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700">
+      <div className="relative overflow-hidden bg-linear-to-br from-violet-600 via-purple-600 to-indigo-700">
         {/* Animated background elements */}
         <div className="absolute inset-0 opacity-20">
           <div className="absolute top-20 left-10 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
@@ -131,7 +131,7 @@ export default function Home() {
 
             <div className="hidden lg:block relative z-10">
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-violet-500 rounded-3xl blur-3xl opacity-30 animate-pulse"></div>
+                <div className="absolute inset-0 bg-linear-to-r from-pink-500 to-violet-500 rounded-3xl blur-3xl opacity-30 animate-pulse"></div>
                 <img
                   src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=600&fit=crop"
                   alt="Shopping"
@@ -148,7 +148,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 border border-slate-100">
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
+              <div className="bg-linear-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
                 <Truck className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-2 text-slate-900">
@@ -160,7 +160,7 @@ export default function Home() {
             </div>
 
             <div className="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 border border-slate-100">
-              <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
+              <div className="bg-linear-to-br from-emerald-500 to-emerald-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
                 <Shield className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-2 text-slate-900">
@@ -170,7 +170,7 @@ export default function Home() {
             </div>
 
             <div className="group bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 border border-slate-100">
-              <div className="bg-gradient-to-br from-violet-500 to-violet-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
+              <div className="bg-linear-to-br from-violet-500 to-violet-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg">
                 <Zap className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-2 text-slate-900">
@@ -186,7 +186,7 @@ export default function Home() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center bg-gradient-to-r from-violet-100 to-purple-100 rounded-full px-6 py-2 mb-4">
+          <div className="inline-flex items-center bg-linear-to-r from-violet-100 to-purple-100 rounded-full px-6 py-2 mb-4">
             <Sparkles className="h-4 w-4 mr-2 text-violet-600" />
             <span className="text-sm font-bold text-violet-900">
               FEATURED COLLECTION
@@ -210,7 +210,7 @@ export default function Home() {
                 onClick={() => setSelectedCategory(cat.name)}
                 className={`group px-8 py-4 rounded-2xl font-bold transition-all flex items-center gap-2 ${
                   selectedCategory === cat.name
-                    ? "bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-xl shadow-violet-500/50 scale-105"
+                    ? "bg-linear-to-r from-violet-600 to-purple-600 text-white shadow-xl shadow-violet-500/50 scale-105"
                     : "bg-white text-slate-700 hover:bg-slate-50 shadow-lg hover:shadow-xl border border-slate-200"
                 }`}
               >
@@ -231,7 +231,7 @@ export default function Home() {
               onMouseLeave={() => setHoveredProduct(null)}
             >
               {/* Product Image */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-slate-100 to-slate-50 aspect-square">
+              <div className="relative overflow-hidden bg-linear-to-br from-slate-100 to-slate-50 aspect-square">
                 <img
                   src={product.thumbnail}
                   alt={product.title}
@@ -241,13 +241,13 @@ export default function Home() {
                 {/* Badges */}
                 <div className="absolute top-4 left-4 right-4 flex justify-between items-start">
                   {product.badge && (
-                    <span className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg backdrop-blur-sm flex items-center gap-1">
+                    <span className="bg-linear-to-r from-pink-500 to-rose-500 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg backdrop-blur-sm flex items-center gap-1">
                       <Sparkles className="h-3 w-3" />
                       {product.badge}
                     </span>
                   )}
                   {product.discountPercentage > 0 && (
-                    <span className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+                    <span className="bg-linear-to-r from-emerald-500 to-teal-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
                       -{Math.round(product.discountPercentage)}%
                     </span>
                   )}
@@ -260,7 +260,7 @@ export default function Home() {
 
                 {/* Quick View Overlay */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center p-6 transition-opacity duration-300 ${
+                  className={`absolute inset-0 bg-linear-to-t from-black/60 to-transparent flex items-end justify-center p-6 transition-opacity duration-300 ${
                     hoveredProduct === product.id ? "opacity-100" : "opacity-0"
                   }`}
                 >
@@ -321,7 +321,7 @@ export default function Home() {
                 </div>
 
                 {/* Add to Cart Button */}
-                <button onClick={()=>handleAddToCart(product,1)} className="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white py-4 rounded-2xl font-bold hover:from-violet-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center group">
+                <button onClick={()=>handleAddToCart(product,1)} className="w-full bg-linear-to-r from-violet-600 to-purple-600 text-white py-4 rounded-2xl font-bold hover:from-violet-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center group">
                   <ShoppingCart
                    className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform" />
                   Add to Cart
@@ -333,7 +333,7 @@ export default function Home() {
       </div>
 
       {/* Newsletter Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-violet-900 to-purple-900 py-20">
+      <div className="relative overflow-hidden bg-linear-to-br from-slate-900 via-violet-900 to-purple-900 py-20">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-violet-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-1000"></div>
@@ -354,7 +354,7 @@ export default function Home() {
               placeholder="Enter your email"
               className="flex-1 px-6 py-5 rounded-2xl text-slate-900 font-medium focus:outline-none focus:ring-4 focus:ring-purple-500/50 shadow-xl"
             />
-            <button className="bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-900 px-8 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl hover:shadow-yellow-500/50">
+            <button className="bg-linear-to-r from-yellow-400 to-orange-500 text-slate-900 px-8 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-2xl hover:shadow-yellow-500/50">
               Subscribe
             </button>
           </div>
