@@ -1,7 +1,10 @@
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import React from "react";
+import { useCart } from "../../hooks/useCart";
 
 const ProductCard = ({ product }) => {
+
+    const {addToCart} = useCart()
   const calculateDiscountedPrice = (price, discount) => {
     return (price - (price * discount) / 100).toFixed(2);
   };
@@ -86,7 +89,7 @@ const ProductCard = ({ product }) => {
           </div>
 
           {/* Add to Cart Button */}
-          <button className="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white py-3 rounded-xl font-bold hover:from-violet-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center group">
+          <button onClick={() => addToCart(product, 1)} className="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white py-3 rounded-xl font-bold hover:from-violet-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center group">
             <ShoppingCart className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
             Add to Cart
           </button>

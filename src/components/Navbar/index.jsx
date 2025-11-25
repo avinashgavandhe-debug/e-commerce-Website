@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { ShoppingCart, User, Menu, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../../hooks/useCart";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(3);
+  // const [cartCount, setCartCount] = useState(3);
+  const {cartItems} = useCart()
   const navigate = useNavigate();
 
   const handleUserClick = () => {
@@ -16,6 +18,10 @@ export default function Navbar() {
   const handleLogoClick =() => {
     navigate("/")
   } 
+
+  const handleCartClick = () => {
+    navigate("/cart")
+  }
 
   return (
     <nav className="bg-white fixed w-full z-50 top-0 shadow-md">
@@ -64,11 +70,11 @@ export default function Navbar() {
           {/* Right Icons */}
           <div className="flex items-center space-x-4">
             {/* Shopping Cart */}
-            <button className="relative p-2 hover:bg-gray-100 rounded-full transition-colors">
+            <button onClick={handleCartClick} className="relative p-2 cursor-pointer hover:bg-gray-100 rounded-full transition-colors">
               <ShoppingCart className="h-6 w-6 text-gray-700" />
-              {cartCount > 0 && (
+              {cartItems.length > 0 && (
                 <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                  {cartCount}
+                  {cartItems.length}
                 </span>
               )}
             </button>

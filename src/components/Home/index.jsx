@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Footer from "../common/Footer";
+import {useCart} from "../../hooks/useCart"
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -20,97 +21,26 @@ export default function Home() {
   const [hoveredProduct, setHoveredProduct] = useState(null);
   const [productsCount, setProductsCount] = useState(0);
   const navigate = useNavigate();
+  const {addToCart} = useCart();
 
   const fetchAllProducts = async () => {
     try {
       const data = await fetch("https://dummyjson.com/products");
       const res = await data.json();
-      setProductsCount(res.total)
+      setProductsCount(res.total);
       setProducts(res.products);
+    } catch (error) {
       console.log("====================================");
-      console.log(res);
+      console.log(error);
       console.log("====================================");
-    } catch (error) {}
+    }
   };
 
   useEffect(() => {
     fetchAllProducts();
   }, []);
 
-  //   const products = [
-  //     {
-  //       id: 1,
-  //       title: "Essence Mascara Lash Princess",
-  //       description: "Volumizing and lengthening mascara for dramatic lashes",
-  //       category: "beauty",
-  //       price: 9.99,
-  //       discountPercentage: 10.48,
-  //       rating: 4.5,
-  //       stock: 99,
-  //       thumbnail:
-  //         "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
-  //       badge: "Trending",
-  //     },
-  //     {
-  //       id: 2,
-  //       title: "Premium Skincare Set",
-  //       category: "beauty",
-  //       price: 49.99,
-  //       discountPercentage: 15,
-  //       rating: 4.8,
-  //       stock: 45,
-  //       thumbnail:
-  //         "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop",
-  //       badge: "New",
-  //     },
-  //     {
-  //       id: 3,
-  //       title: "Designer Handbag",
-  //       category: "fashion",
-  //       price: 129.99,
-  //       discountPercentage: 20,
-  //       rating: 4.6,
-  //       stock: 23,
-  //       thumbnail:
-  //         "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=400&fit=crop",
-  //       badge: "Hot",
-  //     },
-  //     {
-  //       id: 4,
-  //       title: "Wireless Headphones",
-  //       category: "electronics",
-  //       price: 79.99,
-  //       discountPercentage: 12,
-  //       rating: 4.7,
-  //       stock: 67,
-  //       thumbnail:
-  //         "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop",
-  //     },
-  //     {
-  //       id: 5,
-  //       title: "Luxury Watch",
-  //       category: "fashion",
-  //       price: 299.99,
-  //       discountPercentage: 25,
-  //       rating: 4.9,
-  //       stock: 12,
-  //       thumbnail:
-  //         "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop",
-  //       badge: "Limited",
-  //     },
-  //     {
-  //       id: 6,
-  //       title: "Organic Face Cream",
-  //       category: "beauty",
-  //       price: 34.99,
-  //       discountPercentage: 18,
-  //       rating: 4.4,
-  //       stock: 88,
-  //       thumbnail:
-  //         "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop",
-  //     },
-  //   ];
-
+  
   const categories = [
     { name: "all", label: "All Products", icon: Sparkles },
     { name: "fragrances", label: "Fragrances", icon: Sparkles },
@@ -126,9 +56,21 @@ export default function Home() {
   const calculateDiscountedPrice = (price, discount) => {
     return (price - (price * discount) / 100).toFixed(2);
   };
-  console.log('====================================');
-  console.log("selectedCat", selectedCategory);
-  console.log('====================================');
+
+  const handleShopButton = () => {
+    navigate("/allProducts");
+  };
+  const handleExploreButton = () => {
+    navigate("/collections");
+  };
+
+  const handleDetailsPageClick = (product) => {
+     navigate(`/product/${product.id}`);
+  }
+
+  const handleAddToCart = (product) => {
+    addToCart(product,1);
+  }
   return (
     <div className="bg-gradient-to-br from-slate-50 via-white to-slate-50">
       {/* Animated Hero Section */}
@@ -155,11 +97,17 @@ export default function Home() {
                 <span className="font-bold text-yellow-300">50% OFF</span>
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <button onClick={() => navigate("/allProducts")} className="group bg-white text-purple-600 px-8 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-2xl hover:shadow-purple-500/50 flex items-center justify-center">
+                <button
+                  onClick={handleShopButton}
+                  className="group bg-white text-purple-600 px-8 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-2xl hover:shadow-purple-500/50 flex items-center justify-center"
+                >
                   Shop Now
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-2 transition-transform" />
                 </button>
-                <button className="border-2 border-white/50 backdrop-blur-sm text-white px-8 py-5 rounded-2xl font-bold hover:bg-white/10 hover:scale-105 transition-all">
+                <button
+                  onClick={handleExploreButton}
+                  className="border-2 border-white/50 backdrop-blur-sm text-white px-8 py-5 rounded-2xl font-bold hover:bg-white/10 hover:scale-105 transition-all"
+                >
                   Explore Collections
                 </button>
               </div>
@@ -316,7 +264,7 @@ export default function Home() {
                     hoveredProduct === product.id ? "opacity-100" : "opacity-0"
                   }`}
                 >
-                  <button className="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold hover:scale-105 transition-transform flex items-center gap-2">
+                  <button onClick={() =>handleDetailsPageClick(product)} className="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold hover:scale-105 transition-transform flex items-center gap-2">
                     Quick View
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -373,8 +321,9 @@ export default function Home() {
                 </div>
 
                 {/* Add to Cart Button */}
-                <button className="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white py-4 rounded-2xl font-bold hover:from-violet-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center group">
-                  <ShoppingCart className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform" />
+                <button onClick={()=>handleAddToCart(product,1)} className="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white py-4 rounded-2xl font-bold hover:from-violet-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center group">
+                  <ShoppingCart
+                   className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform" />
                   Add to Cart
                 </button>
               </div>
@@ -416,7 +365,7 @@ export default function Home() {
         </div>
       </div>
 
-        <Footer/>
+      <Footer />
     </div>
   );
 }
